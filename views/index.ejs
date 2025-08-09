@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Your Online Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="logo">ShopEasy</a>
+                
+                <form action="/search" method="GET" class="search-form">
+                    <input type="text" name="q" placeholder="Search products..." value="<%= typeof query !== 'undefined' ? query : '' %>">
+                    <button type="submit">Search</button>
+                </form>
+                
+                <div class="nav-links">
+                    <a href="/cart" class="cart-link">
+                        Cart (<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>)
+                    </a>
+                    <% if (user) { %>
+                        <a href="/orders/my-orders">My Orders</a>
+                        <span>Hi, <%= user.username %></span>
+                        <a href="/auth/logout">Logout</a>
+                    <% } else { %>
+                        <a href="/auth/login">Login</a>
+                        <a href="/auth/register">Register</a>
+                    <% } %>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="container">
+            <h1>Featured Products</h1>
+            
+            <div class="products-grid">
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <img src="<%= product.image_url %>" alt="<%= product.name %>">
+                        <h3><%= product.name %></h3>
+                        <p class="description"><%= product.description %></p>
+                        <p class="price">$<%= product.price.toFixed(2) %></p>
+                        <p class="stock">Stock: <%= product.stock %></p>
+                        <div class="product-actions">
+                            <a href="/product/<%= product.id %>" class="btn btn-info">View Details</a>
+                            <form action="/cart/add" method="POST" class="add-to-cart-form">
+                                <input type="hidden" name="productId" value="<%= product.id %>">
+                                <button type="submit" class="btn btn-primary">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 ShopEasy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> - ShopEasy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="logo">ShopEasy</a>
+                
+                <form action="/search" method="GET" class="search-form">
+                    <input type="text" name="q" placeholder="Search products...">
+                    <button type="submit">Search</button>
+                </form>
+                
+                <div class="nav-links">
+                    <a href="/cart" class="cart-link">
+                        Cart (<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>)
+                    </a>
+                    <% if (user) { %>
+                        <a href="/orders/my-orders">My Orders</a>
+                        <span>Hi, <%= user.username %></span>
+                        <a href="/auth/logout">Logout</a>
+                    <% } else { %>
+                        <a href="/auth/login">Login</a>
+                        <a href="/auth/register">Register</a>
+                    <% } %>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="container">
+            <div class="product-detail">
+                <div class="product-image">
+                    <img src="<%= product.image_url %>" alt="<%= product.name %>">
+                </div>
+                <div class="product-info">
+                    <h1><%= product.name %></h1>
+                    <p class="category">Category: <%= product.category %></p>
+                    <p class="price">$<%= product.price.toFixed(2) %></p>
+                    <p class="description"><%= product.description %></p>
+                    <p class="stock">Available Stock: <%= product.stock %></p>
+                    
+                    <form action="/cart/add" method="POST" class="add-to-cart-detail">
+                        <input type="hidden" name="productId" value="<%= product.id %>">
+                        <div class="quantity-selector">
+                            <label for="quantity">Quantity:</label>
+                            <input type="number" name="quantity" id="quantity" value="1" min="1" max="<%= product.stock %>">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">Add to Cart</button>
+                    </form>
+                    
+                    <a href="/" class="btn btn-secondary">Back to Products</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 ShopEasy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

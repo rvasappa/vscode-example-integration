@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ShopEasy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="logo">ShopEasy</a>
+                
+                <form action="/search" method="GET" class="search-form">
+                    <input type="text" name="q" placeholder="Search products...">
+                    <button type="submit">Search</button>
+                </form>
+                
+                <div class="nav-links">
+                    <a href="/cart" class="cart-link active">
+                        Cart (<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>)
+                    </a>
+                    <% if (user) { %>
+                        <a href="/orders/my-orders">My Orders</a>
+                        <span>Hi, <%= user.username %></span>
+                        <a href="/auth/logout">Logout</a>
+                    <% } else { %>
+                        <a href="/auth/login">Login</a>
+                        <a href="/auth/register">Register</a>
+                    <% } %>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="container">
+            <h1>Shopping Cart</h1>
+            
+            <% if (cart && cart.length > 0) { %>
+                <div class="cart-items">
+                    <% cart.forEach(item => { %>
+                        <div class="cart-item">
+                            <img src="<%= item.image_url %>" alt="<%= item.name %>">
+                            <div class="item-details">
+                                <h3><%= item.name %></h3>
+                                <p class="price">$<%= item.price.toFixed(2) %></p>
+                            </div>
+                            <div class="quantity-controls">
+                                <form action="/cart/update" method="POST">
+                                    <input type="hidden" name="productId" value="<%= item.id %>">
+                                    <input type="number" name="quantity" value="<%= item.quantity %>" min="1">
+                                    <button type="submit" class="btn btn-sm">Update</button>
+                                </form>
+                            </div>
+                            <div class="item-total">
+                                $<%= (item.price * item.quantity).toFixed(2) %>
+                            </div>
+                            <form action="/cart/remove" method="POST">
+                                <input type="hidden" name="productId" value="<%= item.id %>">
+                                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                            </form>
+                        </div>
+                    <% }) %>
+                </div>
+                
+                <div class="cart-summary">
+                    <h2>Order Summary</h2>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>$<%= total.toFixed(2) %></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span>$<%= total.toFixed(2) %></span>
+                    </div>
+                    
+                    <div class="cart-actions">
+                        <a href="/" class="btn btn-secondary">Continue Shopping</a>
+                        <a href="/orders/checkout" class="btn btn-primary btn-large">Proceed to Checkout</a>
+                    </div>
+                    
+                    <form action="/cart/clear" method="POST" class="clear-cart">
+                        <button type="submit" class="btn btn-danger btn-sm">Clear Cart</button>
+                    </form>
+                </div>
+            <% } else { %>
+                <div class="empty-cart">
+                    <h2>Your cart is empty</h2>
+                    <p>Add some products to get started!</p>
+                    <a href="/" class="btn btn-primary">Shop Now</a>
+                </div>
+            <% } %>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 ShopEasy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

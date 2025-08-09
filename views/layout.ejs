@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Your Online Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="logo">ShopEasy</a>
+                
+                <form action="/search" method="GET" class="search-form">
+                    <input type="text" name="q" placeholder="Search products..." value="<%= typeof query !== 'undefined' ? query : '' %>">
+                    <button type="submit">Search</button>
+                </form>
+                
+                <div class="nav-links">
+                    <a href="/cart" class="cart-link">
+                        Cart (<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>)
+                    </a>
+                    <% if (user) { %>
+                        <a href="/orders/my-orders">My Orders</a>
+                        <span>Hi, <%= user.username %></span>
+                        <a href="/auth/logout">Logout</a>
+                    <% } else { %>
+                        <a href="/auth/login">Login</a>
+                        <a href="/auth/register">Register</a>
+                    <% } %>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <%- body %>
+    </main>
+    
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 ShopEasy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
